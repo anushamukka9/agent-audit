@@ -96,6 +96,7 @@ agent-audit verify audit.jsonl --pin head.pin       # verify against the pin
 agent-audit export audit.jsonl -o out.csv --format csv
 agent-audit export audit.jsonl -o splunk.jsonl --format splunk
 agent-audit query audit.jsonl --decision deny       # JSONL of denied actions
+agent-audit receipts receipt-chain.jsonl            # verify policy decision receipts
 agent-audit dashboard -o agent-activity.json        # Grafana dashboard JSON
 ```
 
@@ -148,6 +149,33 @@ exit codes, and a CI gate example:
 [docs/log-verification.md](docs/log-verification.md), and
 [examples/verify_demo.py](examples/verify_demo.py) shows all three
 tamper kinds getting caught.
+
+## Decision receipts
+
+agent-policy-kit signs every policy decision it makes, and this repo
+is where those receipts get chained and checked. A receipt on its own
+proves it was not edited after signing. Chained into this log, the
+set also proves its order and its completeness: a receipt dropped
+from the middle, swapped with its neighbour, replayed, or edited
+after chaining breaks the chain, with the line and the reason named.
+
+```bash
+export POLICY_RECEIPT_KEY="..."   # the key agent-policy-kit signed with
+agent-audit receipts receipt-chain.jsonl
+# receipts: 3
+# valid: True
+# detail: receipt chain intact
+```
+
+In Python: `verify_receipt` for one receipt, `chain_receipts` and
+`verify_receipt_file` for a chained set, and `expected_ids` when you
+need to prove a receipt is not missing from the tail. The format is
+the one in agent-policy-kit's docs/receipts.md, verified here with no
+dependency on that library. Walkthrough and honest limits (HMAC is
+symmetric, a receipt signs the decision not the execution):
+[docs/receipts.md](docs/receipts.md), and
+[examples/receipt_chain_demo.py](examples/receipt_chain_demo.py)
+shows a flipped deny, a dropped receipt, and a swap all failing.
 
 ## SIEM export
 
