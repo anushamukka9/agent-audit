@@ -29,6 +29,18 @@ from .models import (
     utc_now_iso,
 )
 from .query import filter_events, iter_events
+from .receipts import (
+    ChainedReceipt,
+    ReceiptChainReport,
+    ReceiptResult,
+    chain_receipts,
+    read_receipt_chain,
+    sign_receipt,
+    verify_receipt,
+    verify_receipt_chain,
+    verify_receipt_file,
+    write_receipt_chain,
+)
 from .siem import (
     SIEM_FORMATS,
     build_grafana_dashboard,
@@ -44,10 +56,11 @@ from .siem import (
 from .store import AuditStore, VerificationProblem, VerificationResult
 from .verify import ChainReport, first_broken_link, verify_file, verify_lines
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "GENESIS_PREV_HASH",
+    "ChainedReceipt",
     "CSV_COLUMNS",
     "SIEM_FORMATS",
     "AuditStore",
@@ -73,5 +86,14 @@ __all__ = [
     "utc_now_iso",
     "verify_file",
     "verify_lines",
+    "ReceiptChainReport",
+    "ReceiptResult",
+    "chain_receipts",
+    "read_receipt_chain",
+    "sign_receipt",
+    "verify_receipt",
+    "verify_receipt_chain",
+    "verify_receipt_file",
+    "write_receipt_chain",
     "write_grafana_dashboard",
 ]

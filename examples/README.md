@@ -41,3 +41,17 @@ the Grafana dashboard JSON. Output lands in `/tmp/agent-audit-siem-demo/`.
 ```bash
 python examples/siem_export_demo.py
 ```
+
+## receipt_chain_demo.py
+
+Mints three agent-policy-kit style receipts (an allowed read, a
+denied big payment, an email send paused for approval), chains them
+into a hash-linked log, verifies the chain, then damages copies three
+ways: a deny flipped to an allow, the middle receipt dropped, and two
+receipts swapped. Every damaged copy fails, with the reason named.
+
+```bash
+python examples/receipt_chain_demo.py
+```
+
+It writes to `/tmp/agent-audit-receipt-demo/`.
